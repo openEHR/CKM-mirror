@@ -1,0 +1,222 @@
+﻿archetype (adl_version=1.4; uid=e986b017-81e7-4783-b119-963f84ff37bd)
+	openEHR-EHR-EVALUATION.menopause_summary.v0
+
+concept
+	[at0000]	-- Menopause summary
+language
+	original_language = <[ISO_639-1::en]>
+description
+	original_author = <
+		["name"] = <"Heather Leslie">
+		["organisation"] = <"Atomica Informatics">
+		["email"] = <"heather.leslie@atomicainformatics.com">
+		["date"] = <"2026-11-23">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record summary information about an individual in relation to menopause.">
+			use = <"Use to record summary information about an individual in relation to menopause, from before the menopausal transition to after menopause.
+
+This archetype is intended to be recorded once in the health record and updated as the individual's situation changes. It applies to any individual assigned female at birth, and to any other individual who has, or has had, ovarian tissue, including some individuals with intersex variations.
+
+Where ovarian function has not been established, for example, before puberty or in bilateral ovarian agenesis, 'Menopausal status' can be recorded as 'Not applicable'. 'Not applicable' may be used to avoid unnecessary menopause-related questioning or prompts, particularly where repeated questioning may be distressing or traumatic.
+
+If ovarian function is identified after 'Postmenopausal' has been recorded, for example, when medically induced menopause proves temporary or ovarian function resumes intermittently in primary ovarian insufficiency, 'Menopausal status' should be revised, and related records, such as those using the EVALUATION.pregnancy_precautions archetype, reviewed.
+
+This archetype complements the EVALUATION.menstruation_summary archetype, which records menstrual history, including first and final menstruation. 'Menopausal status' cannot be inferred from menstrual history alone.">
+			keywords = <"menopause", "perimenopause", "postmenopause", "premenopause", "climacteric", "oophorectomy">
+			misuse = <"Not to be used to record menstrual history, including first or final menstruation. Use the EVALUATION.menstruation_summary archetype for this purpose.
+
+Not to be used to record diagnoses related to menopause or its cause, or symptoms related to menopause. Use the EVALUATION.problem_diagnosis or CLUSTER.symptom_sign archetypes for these purposes.
+
+Not to be used to record procedures, such as bilateral oophorectomy. Use the ACTION.procedure archetype for this purpose.
+
+Not to be used to record ovarian function tests or ovarian reserve. Use the OBSERVATION.laboratory_test_result archetype for this purpose.">
+			copyright = <"© openEHR Foundation">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_organisation"] = <"openEHR Foundation">
+		["original_namespace"] = <"org.openehr">
+		["original_publisher"] = <"openEHR Foundation">
+		["custodian_namespace"] = <"org.openehr">
+		["MD5-CAM-1.0.1"] = <"FE671C1F3E5A09C3EC3AF5D07458B6B0">
+		["build_uid"] = <"aa115063-a595-416b-8fad-46c3dd40dd34">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	EVALUATION[at0000] matches {	-- Menopause summary
+		data matches {
+			ITEM_TREE[at0001] matches {	-- Tree
+				items cardinality matches {1..*; unordered} matches {
+					ELEMENT[at0002] occurrences matches {0..1} matches {	-- Menopausal status
+						value matches {
+							DV_CODED_TEXT matches {
+								defining_code matches {
+									[local::
+									at0003, 	-- Premenopausal
+									at0004, 	-- Perimenopausal
+									at0005, 	-- Postmenopausal
+									at0018]	-- Not applicable
+								}
+							}
+						}
+					}
+					ELEMENT[at0006] occurrences matches {0..1} matches {	-- Perimenopause onset
+						value matches {
+							DV_DATE matches {*}
+							DV_DURATION matches {
+								value matches {PYM/|>=P0M|}
+							}
+						}
+					}
+					ELEMENT[at0007] occurrences matches {0..1} matches {	-- Menopause onset
+						value matches {
+							DV_DATE matches {*}
+							DV_DURATION matches {
+								value matches {PYM/|>=P0M|}
+							}
+						}
+					}
+					ELEMENT[at0008] occurrences matches {0..1} matches {	-- Mechanism
+						value matches {
+							DV_CODED_TEXT matches {
+								defining_code matches {
+									[local::
+									at0009, 	-- Spontaneous
+									at0010, 	-- Surgically induced
+									at0011, 	-- Medically induced
+									at0019, 	-- Condition induced
+									at0012]	-- Indeterminate
+								}
+							}
+						}
+					}
+					ELEMENT[at0013] occurrences matches {0..1} matches {	-- Justification
+						value matches {
+							DV_TEXT matches {*}
+						}
+					}
+					ELEMENT[at0014] occurrences matches {0..1} matches {	-- Comment
+						value matches {
+							DV_TEXT matches {*}
+						}
+					}
+				}
+			}
+		}
+		protocol matches {
+			ITEM_TREE[at0015] matches {	-- Tree
+				items cardinality matches {0..*; unordered} matches {
+					ELEMENT[at0016] occurrences matches {0..1} matches {	-- Last updated
+						value matches {
+							DV_DATE_TIME matches {*}
+						}
+					}
+					allow_archetype CLUSTER[at0017] occurrences matches {0..*} matches {	-- Extension
+						include
+							archetype_id/value matches {/.*/}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Menopause summary">
+					description = <"Summary information about an individual in relation to menopause, from before the menopausal transition to after menopause.">
+				>
+				["at0001"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Menopausal status">
+					description = <"Whether the individual is before, during or after the menopausal transition.">
+					comment = <"Assigned from current ovarian function. Amenorrhoea from causes that do not end ovarian function does not change the 'Menopausal status', for example, pregnancy, breastfeeding, hypothalamic or pituitary causes, or hormonal treatment, including testosterone or gonadotrophin-releasing hormone agonists. When bleeding is controlled by hormonal treatment, or absent after hysterectomy or endometrial ablation, menopause cannot be determined from menstrual history alone. In spontaneous menopause, 'Postmenopausal' is usually assigned after 12 months without menstruation. There is usually no menopausal transition in surgically or medically induced menopause. In primary ovarian insufficiency, ovarian function may resume intermittently. 'Not applicable' applies, for example, before puberty, in bilateral ovarian agenesis, or in gonadal dysgenesis without spontaneous ovarian function. It is not used where the menopausal status is unknown or has not been assessed.">
+				>
+				["at0003"] = <
+					text = <"Premenopausal">
+					description = <"The menopausal transition has not begun.">
+				>
+				["at0004"] = <
+					text = <"Perimenopausal">
+					description = <"From the onset of the menopausal transition until menopause is established.">
+				>
+				["at0005"] = <
+					text = <"Postmenopausal">
+					description = <"Menopause is established.">
+				>
+				["at0006"] = <
+					text = <"Perimenopause onset">
+					description = <"The date of, or the individual's age at, the actual or approximate onset of the menopausal transition.">
+					comment = <"Partial dates are permitted. Age is represented as a duration of time since birth.">
+				>
+				["at0007"] = <
+					text = <"Menopause onset">
+					description = <"The date of, or the individual's age at, the actual or approximate onset of menopause.">
+					comment = <"For example, the date of final menstruation in spontaneous menopause, or the date of bilateral oophorectomy in surgically induced menopause. In spontaneous menopause, this is expected to agree with 'Final menstruation' in the EVALUATION.menstruation_summary archetype. Partial dates are permitted. Age is represented as a duration of time since birth.">
+				>
+				["at0008"] = <
+					text = <"Mechanism">
+					description = <"The mechanism that caused cessation of ovarian function.">
+					comment = <"Applies only when 'Menopausal status' is 'Postmenopausal'. 'Condition induced' includes, for example, autoimmune oophoritis, infection, bilateral ovarian torsion, or a genetic condition such as fragile X premutation.">
+				>
+				["at0009"] = <
+					text = <"Spontaneous">
+					description = <"Natural cessation of ovarian function, not caused by treatment or by a health condition.">
+				>
+				["at0010"] = <
+					text = <"Surgically induced">
+					description = <"Caused by surgery or another procedure that removes or destroys all functioning ovarian tissue.">
+				>
+				["at0011"] = <
+					text = <"Medically induced">
+					description = <"Caused by chemotherapy, radiotherapy, or other treatment that damages ovarian function.">
+				>
+				["at0012"] = <
+					text = <"Indeterminate">
+					description = <"The mechanism cannot be determined by the clinician.">
+				>
+				["at0013"] = <
+					text = <"Justification">
+					description = <"Narrative description of the evidence supporting the assigned 'Menopausal status'.">
+					comment = <"For example, '12 months without menstruation', 'Bilateral oophorectomy', or 'Variable cycle length and vasomotor symptoms'.">
+				>
+				["at0014"] = <
+					text = <"Comment">
+					description = <"Additional narrative about this Menopause summary not captured in other fields.">
+				>
+				["at0015"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0016"] = <
+					text = <"Last updated">
+					description = <"Date when this Menopause summary was updated.">
+				>
+				["at0017"] = <
+					text = <"Extension">
+					description = <"Additional information required to capture local content or to align with other reference models or formalisms.">
+					comment = <"For example, local information requirements or additional metadata to align with FHIR or CIMI equivalents.">
+				>
+				["at0018"] = <
+					text = <"Not applicable">
+					description = <"Menopause is physiologically not possible, because ovarian function has not been established.">
+				>
+				["at0019"] = <
+					text = <"Condition induced">
+					description = <"Caused by a health condition that affects ovarian function.">
+				>
+			>
+		>
+	>
